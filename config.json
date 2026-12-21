@@ -50,4 +50,15 @@
     "block_alert_threshold": 2,
     "notify_on_recovery": true
   }
+  "notifications": {
+  "channels": {
+    "ntfy": true,
+    "email": true
+  },
+  "routing": {
+    "tickets_found": ["ntfy", "email"],
+    "platform_error": ["email"],
+    "platform_recovered": ["email"]
+  }
+}
 }
