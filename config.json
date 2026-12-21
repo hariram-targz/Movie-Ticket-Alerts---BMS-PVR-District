@@ -1,0 +1,53 @@
+{
+  "movie_name": "Dune: Part Three",
+  "target_dates": ["2026-12-29"],
+
+  "platforms": {
+    "pvr": {
+      "enabled": true,
+      "city": "Delhi-NCR",
+      "movie_id": "35313",
+      "movie_slug": "DUNE-PART-THREE",
+      "booking_url": "https://www.pvrcinemas.com/moviesessions/Delhi-NCR/DUNE-PART-THREE/35313"
+    },
+    "district": {
+      "enabled": true,
+      "city_slug": "noida",
+      "movie_slug": "dune-part-three-movie-tickets-in-noida-MV207332",
+      "booking_url": "https://www.district.in/movies/dune-part-three-movie-tickets-in-noida-MV207332"
+    },
+    "bookmyshow": {
+      "enabled": true,
+      "region_slug": "national-capital-region-ncr",
+      "movie_slug": "dune-part-three-imax-2d",
+      "event_code": "ET00526290",
+      "booking_url": "https://in.bookmyshow.com/movies/national-capital-region-ncr/dune-part-three-imax-2d/buytickets/ET00526290/20261229"
+    }
+  },
+
+  "filters": {
+    "cinemas_include": [
+      "Mall of India",
+      "Logix",
+      "Select City",
+      "Priya",
+      "Paras"
+    ],
+    "cinemas_exclude": [],
+    "formats_include": ["IMAX", "IMAX 2D", "IMAX WITH LASER"],
+    "formats_exclude": ["3D"],
+    "languages_include": ["English"],
+    "showtime_window": {
+      "after": "16:00",
+      "before": "23:30"
+    },
+    "exclude_sold_out": true,
+    "min_matching_shows": 1
+  },
+
+  "alerts": {
+    "notify_on_new_shows_only": true,
+    "block_alert_threshold": 2,
+    "notify_on_recovery": true
+  }
+}
