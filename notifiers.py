@@ -6,18 +6,18 @@ from curl_cffi import requests
 
 
 def send_ntfy(title: str, body: str, priority: str = "default", tags: str = "", click_url: str = ""):
-    topic = os.environ.get("NTFY_TOPIC")
+    topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         print("[WARN] ntfy enabled in config, but NTFY_TOPIC secret is not set. Skipping.")
         return
 
-    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    server = (os.environ.get("NTFY_SERVER") or "https://ntfy.sh").strip().rstrip("/")
     headers = {"Title": title, "Priority": priority}
     if tags:
         headers["Tags"] = tags
     if click_url:
         headers["Click"] = click_url
-    if token := os.environ.get("NTFY_TOKEN"):
+    if token := (os.environ.get("NTFY_TOKEN") or "").strip():
         headers["Authorization"] = f"Bearer {token}"
 
     resp = requests.post(f"{server}/{topic}", data=body.encode("utf-8"), headers=headers, timeout=15)
@@ -25,11 +25,12 @@ def send_ntfy(title: str, body: str, priority: str = "default", tags: str = "", 
 
 
 def send_email(title: str, body: str, click_url: str = ""):
-    host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.environ.get("SMTP_PORT", "587"))
-    user = os.environ.get("SMTP_USER")
-    password = os.environ.get("SMTP_PASS")
-    recipients = [r.strip() for r in os.environ.get("EMAIL_TO", user or "").split(",") if r.strip()]
+    host = (os.environ.get("SMTP_HOST") or "smtp.gmail.com").strip()
+    port = int((os.environ.get("SMTP_PORT") or "587").strip())
+    user = (os.environ.get("SMTP_USER") or "").strip()
+    password = (os.environ.get("SMTP_PASS") or "").strip()
+    raw_to = (os.environ.get("EMAIL_TO") or user).strip()
+    recipients = [r.strip() for r in raw_to.split(",") if r.strip()]
 
     if not (user and password and recipients):
         print("[WARN] email enabled in config, but SMTP_USER/SMTP_PASS/EMAIL_TO secrets are missing. Skipping.")
@@ -37,13 +38,12 @@ def send_email(title: str, body: str, click_url: str = ""):
 
     msg = EmailMessage()
     msg["Subject"] = title
-    msg["From"] = os.environ.get("EMAIL_FROM", user)
+    msg["From"] = (os.environ.get("EMAIL_FROM") or user).strip()
     msg["To"] = ", ".join(recipients)
 
     plain_text = f"{body}\n\nBook here: {click_url}" if click_url else body
     msg.set_content(plain_text)
 
-    # Add clickable HTML version for fast booking from a phone inbox
     escaped_body = html.escape(body).replace("\n", "<br>")
     btn = (
         f'<p style="margin-top:16px;"><a href="{html.escape(click_url)}" '
