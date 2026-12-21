@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -17,7 +17,7 @@ jobs:
           cache: "pip"
 
       - name: Restore monitor state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .cache/state.json
           key: monitor-state-${{ github.run_id }}
@@ -41,7 +41,7 @@ jobs:
 
       - name: Save updated monitor state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .cache/state.json
           key: monitor-state-${{ github.run_id }}
