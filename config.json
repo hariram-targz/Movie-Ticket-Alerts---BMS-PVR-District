@@ -49,7 +49,7 @@
     "notify_on_new_shows_only": true,
     "block_alert_threshold": 2,
     "notify_on_recovery": true
-  }
+  },
   "notifications": {
   "channels": {
     "ntfy": true,
