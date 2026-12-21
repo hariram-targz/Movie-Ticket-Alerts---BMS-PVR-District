@@ -46,21 +46,9 @@ def show_fingerprint(show: dict) -> str:
     return f"{show['platform']}|{show['date']}|{show['cinema']}|{show['time_24h']}|{show['format']}"
 
 
-def send_ntfy(title: str, body: str, priority: str = "default", tags: str = "", click_url: str = ""):
-    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-    topic = os.environ["NTFY_TOPIC"]
-    headers = {
-        "Title": title,
-        "Priority": priority,
-    }
-    if tags:
-        headers["Tags"] = tags
-    if click_url:
-        headers["Click"] = click_url
-    if token := os.environ.get("NTFY_TOKEN"):
-        headers["Authorization"] = f"Bearer {token}"
+notify("tickets_found", title, body, config["notifications"], priority="urgent", tags="ticket,rotating_light", click_url=url)
 
-    requests.post(f"{server}/{topic}", data=body.encode("utf-8"), headers=headers, timeout=15)
+notify("platform_error", title, body, config["notifications"], priority="default", tags="warning")
 
 
 def handle_platform_health(platform: str, status: str, detail: str, state: dict, alert_cfg: dict):
