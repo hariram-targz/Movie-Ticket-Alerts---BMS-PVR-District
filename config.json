@@ -53,12 +53,12 @@
   "notifications": {
   "channels": {
     "ntfy": true,
-    "email": true
+    "email": false
   },
   "routing": {
     "tickets_found": ["ntfy", "email"],
-    "platform_error": ["email"],
-    "platform_recovered": ["email"]
+    "platform_error": ["ntfy"],
+    "platform_recovered": ["ntfy"]
   }
 }
 }
